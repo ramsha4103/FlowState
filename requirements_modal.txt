@@ -1,0 +1,14 @@
+# Requirements for Modal API deployment and local testing
+# Install with: pip install -r requirements_modal.txt
+
+# Modal deployment
+modal>=0.55.0
+
+# FastAPI and web server
+fastapi>=0.104.1
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# HTTP client for testing
+requests>=2.31.0
+

@@ -1,0 +1,50 @@
+# Modal ignore file - files/directories to exclude from Modal deployment
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Results and temp files (we use Modal volumes for these)
+results/
+temp/
+
+# Test files
+test_api.py
+
+# Documentation
+README_MODAL_API.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Sample/demo files (add your own here)
+# samples/
+# demo/
+

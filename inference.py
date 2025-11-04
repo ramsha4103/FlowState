@@ -159,15 +159,30 @@ print('Using {} for inference.'.format(device))
 
 def _load(checkpoint_path):
 	if device == 'cuda':
-		checkpoint = torch.load(checkpoint_path)
+		checkpoint = torch.load(checkpoint_path, weights_only=False)
 	else:
 		checkpoint = torch.load(checkpoint_path,
-								map_location=lambda storage, loc: storage)
+								map_location=lambda storage, loc: storage,
+								weights_only=False)
 	return checkpoint
 
 def load_model(path):
-	model = Wav2Lip()
 	print("Load checkpoint from: {}".format(path))
+	
+	# Try loading as TorchScript model first (for .pt files)
+	try:
+		checkpoint = _load(path)
+		if hasattr(checkpoint, 'forward'):
+			# It's a TorchScript model, use it directly
+			print("Loaded as TorchScript model")
+			model = checkpoint
+			model = model.to(device)
+			return model.eval()
+	except:
+		pass
+	
+	# Load as regular checkpoint (for .pth files)
+	model = Wav2Lip()
 	checkpoint = _load(path)
 	s = checkpoint["state_dict"]
 	new_s = {}

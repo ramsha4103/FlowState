@@ -14,3 +14,11 @@ evaluation/test_filelists/lr*.txt
 *.gif
 *.webm
 *.mp3
+
+# Environment variables and secrets
+*.env
+.env.local
+
+# Benchmark outputs
+benchmark_results.json
+result_*.mp4
